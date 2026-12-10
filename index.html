@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trimming an MP4 in the browser: what stays on your device</title>
+<meta name="description" content="A short look at local MP4 trimming: which part of the job runs in the browser, what gets exported, and what to check before you cut a clip.">
+<link rel="canonical" href="https://yan555999.github.io/freeaigenerator-mp4-trim/">
+<style>
+:root { color-scheme: light dark; }
+body { margin:0; font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:#0f1115; color:#e8eaef; }
+main { max-width: 720px; margin: 0 auto; padding: 56px 22px 80px; }
+h1 { font-size: 1.9rem; line-height:1.25; margin:0 0 8px; letter-spacing:-0.01em; }
+p.sub { color:#9aa3b2; margin:0 0 34px; }
+h2 { font-size:1.15rem; margin:34px 0 10px; }
+p, li { color:#d3d8e2; }
+ul { padding-left: 1.15em; }
+li { margin: 8px 0; }
+.card { background:#171a21; border:1px solid #232833; border-radius:10px; padding:18px 20px; margin:26px 0; }
+a { color:#8ab4ff; }
+footer { margin-top:44px; padding-top:18px; border-top:1px solid #232833; color:#8b93a3; font-size:.92rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Trimming an MP4 in the browser: what stays on your device</h1>
+  <p class="sub">A note on what local editing means, and what to check before you cut a clip.</p>
+
+  <p>A lot of editing tools upload your file first and hand back a processed copy later. That works, but it means a video leaves your machine and sits on someone else's disk. A browser-based trimmer runs the cut in the page instead, so the file is read and written locally.</p>
+
+  <h2>Where the boundary actually sits</h2>
+  <p>The part that happens in the browser is the cut itself: you set a start point and an end point, and the export writes a new MP4 from that range. Nothing in that step needs a server round trip. What does not run locally is generation, such as creating new footage from a text prompt.</p>
+
+  <div class="card">
+    <p style="margin:0">The free image tool and the MP4 editor share one workspace on <a href="https://freeaigenerator.ai/ai-video-generator/">the AI video page, where the trimming step runs</a>. Trimming is free and needs no account.</p>
+  </div>
+
+  <h2>Four things to check before you cut</h2>
+  <ul>
+    <li><strong>Start and end on a keyframe.</strong> A cut placed mid-frame can give you a brief freeze at the opening. Nudging the start a fraction later usually fixes it.</li>
+    <li><strong>Decide about sound first.</strong> Exporting with audio and without are different jobs. Pick the version you need rather than trimming twice.</li>
+    <li><strong>Keep the source.</strong> Keep the original file until you have watched the whole export. A trim is a new file, not an edit in place.</li>
+    <li><strong>Watch the last second.</strong> Short clips often end a frame or two early, which is easy to miss on a fast preview.</li>
+  </ul>
+
+  <h2>What this is not</h2>
+  <p>Trimming removes footage; it does not add any. There is no re-encode that invents missing frames, no upscaling, and no cloud generation behind the trim button. If a page promises otherwise, check what happens when you press it on a file with no network connection.</p>
+
+  <footer>
+    <p>Independent notes on browser-based media tools. Written for people who would rather see where a file goes than guess.</p>
+  </footer>
+</main>
+</body>
+</html>
